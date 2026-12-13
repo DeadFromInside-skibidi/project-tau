@@ -684,14 +684,15 @@ main{position:relative;z-index:1}
 
       <div class="about-grid">
         <h2 class="about-statement" id="about-title">
-          <span class="line"><span>The boring parts</span></span>
-          <span class="line"><span>should not need</span></span>
-          <span class="line"><span class="orange">a virtual machine.</span></span>
+          <span class="line"><span>Everything I</span></span>
+          <span class="line"><span>have built,</span></span>
+          <span class="line"><span class="orange">in one place.</span></span>
         </h2>
         <div class="about-copy">
-          <p>Project Tau is my library. I build tools for the edges of software that usually get ignored: the installer, the boot sector, the icon set, the dependency graph. The work that has to be exactly right before anything can ship.</p>
-          <p><strong>Everything here is pure Python.</strong> No Docker daemon, no vendor SDK, no root, no 20 GB toolchain. Each tool parses the real format, writes it back, then opens its own output and checks every byte. When a format needs something it cannot provide, it refuses instead of corrupting your file.</p>
-          <p>These are the tools I wanted to exist. They are free because the next developer should not lose a weekend to the same problem.</p>
+          <p>I am <strong>DeadFromInside</strong>. I build developer tools. This site is a collection of every project I have worked on up to now: the ones that are finished, the ones I still push updates to, and the small scripts that grew into a full library.</p>
+          <p><strong>How I work.</strong> I start with a problem that wastes my time. Then I read the real file format, the spec and the source of the software that wrote the file. Only then do I write the tool, in plain Python, with no daemon, no vendor SDK and no root. Each tool writes its output, opens it again and checks every byte. When a format has a limit, the tool says so instead of guessing.</p>
+          <p>Most of these projects are weeks of small changes, not one big push. I test on real files, keep the tests in the repo, and write the README last so it says what the code does and not what I hoped it would do. What people break on decides what I build next.</p>
+          <p>All of it is free and MIT licensed, because the next developer should not lose a weekend to the same problem.</p>
         </div>
       </div>
 
@@ -1385,12 +1386,13 @@ const PROJECTS = [
     x.font = '22px ' + mono;
     x.fillText('OPEN-SOURCE TOOLSMITH', 100, 176);
     x.fillStyle = '#ffffff';
-    x.font = '600 132px ' + display;
-    x.fillText('PROJECT', 96, 470);
-    x.font = '600 168px ' + display;
-    x.fillText('TAU', 96, 660);
+    x.font = '600 128px ' + display;
+    x.fillText('DEAD', 96, 452);
+    x.fillText('FROM', 96, 578);
+    x.font = '600 150px ' + display;
+    x.fillText('INSIDE', 96, 714);
     x.fillStyle = '#ff630f';
-    x.fillRect(760, 640, 56, 56);
+    x.fillRect(772, 664, 56, 56);
     x.fillStyle = '#8a8a8a';
     x.font = '24px ' + mono;
     x.fillText('PURE PYTHON / ZERO VMS', 100, 946);
