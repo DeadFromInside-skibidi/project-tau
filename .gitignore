@@ -1,0 +1,7 @@
+.freebuff/
+.firebaserc
+firebase.json
+firestore.rules
+firestore.indexes.json
+.DS_Store
+Thumbs.db

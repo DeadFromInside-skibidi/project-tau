@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You — DeadFromInside</title>
+<meta name="description" content="Thank you for supporting DeadFromInside — pure-Python open-source developer tools.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23ff630f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="TechText.css">
+<link rel="stylesheet" href="FaultyTerminal.css">
+<link rel="stylesheet" href="StaggeredMenu.css">
+<link rel="stylesheet" href="PillNav.css">
+<style>
+@font-face{font-family:MonaSemi;src:url("https://cdn.jsdelivr.net/gh/github/mona-sans@main/fonts/webfonts/static/MonaSansSemiCondensed-ExtraLight.woff2") format("woff2");font-weight:250;font-style:normal;font-display:swap}
+@font-face{font-family:MonaSemi;src:url("https://cdn.jsdelivr.net/gh/github/mona-sans@main/fonts/webfonts/static/MonaSansSemiCondensed-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:MonaSemi;src:url("https://cdn.jsdelivr.net/gh/github/mona-sans@main/fonts/webfonts/static/MonaSansSemiCondensed-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Mona;src:url("https://cdn.jsdelivr.net/gh/github/mona-sans@main/fonts/webfonts/static/MonaSans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --black:#000;
+  --ink:#fff;
+  --ivory:#ece7db;
+  --orange:#ff630f;
+  --muted:#9a9a9a;
+  --muted-2:#b8b8b8;
+  --line:#222;
+  --display:MonaSemi,"Arial Narrow",Arial,sans-serif;
+  --body:Mona,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.44,0,.56,1);
+  --pad:3%;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--black);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100svh;display:flex;flex-direction:column}
+::selection{background:var(--orange);color:#000}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+
+.page-fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.page-fx .faulty-terminal-container{opacity:.32}
+.page-fx::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.32);pointer-events:none}
+
+.top-chrome{position:fixed;top:0;left:0;right:0;z-index:42;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px var(--pad) 18px clamp(138px,19vw,156px);pointer-events:none}
+.top-chrome-center{flex:1 1 auto;min-width:0;display:flex;justify-content:center;pointer-events:auto}
+.top-chrome-right{flex:0 0 auto;display:flex;align-items:center;gap:10px;pointer-events:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:999px;border:1px solid transparent;background:var(--ink);color:#000;font-family:var(--mono);font-size:13px;line-height:1;letter-spacing:.02em;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
+.btn:hover{background:var(--orange);color:#000;transform:scale(1.02)}
+.btn-ghost{background:rgba(14,14,16,.72);color:var(--ink);border-color:#3a3a3a;backdrop-filter:blur(14px)}
+.btn-ghost:hover{background:var(--ink);color:#000;border-color:var(--ink)}
+
+main.coffee-main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px var(--pad) 64px;text-align:center}
+
+.coffee-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.coffee-tech-wrap{position:relative;width:min(900px,100%);height:clamp(90px,14vw,175px);margin:0 auto}
+.coffee-tech-wrap .tech-text{position:absolute;inset:0}
+.coffee-title-fallback{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(54px,11vw,148px);line-height:.85;letter-spacing:-.05em;text-transform:uppercase}
+.coffee-tech-wrap.is-live .coffee-title-fallback{display:none}
+.coffee-sub{max-width:560px;margin:14px auto 34px;font-size:clamp(15px,1.4vw,18px);line-height:1.6;color:#d8d4c9}
+.coffee-sub strong{color:#fff;font-weight:500}
+
+.qr-card{
+  position:relative;
+  width:min(390px,92vw);
+  padding:22px 22px 20px;
+  border-radius:16px;
+  background:rgba(12,12,14,.92);
+  border:1px solid #2c2c30;
+  box-shadow:0 32px 90px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(16px);
+  margin:0 auto;
+}
+.qr-card::before,.qr-card::after{
+  content:"";
+  position:absolute;
+  width:14px;height:14px;
+  border-color:var(--orange);
+  border-style:solid;
+  pointer-events:none;
+}
+.qr-card::before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-top-left-radius:16px}
+.qr-card::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-bottom-right-radius:16px}
+
+.qr-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #222;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.qr-card-head strong{color:var(--ink);font-weight:500}
+.qr-card-dot{display:inline-flex;align-items:center;gap:6px;color:var(--orange)}
+.qr-card-dot i{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+
+.qr-frame{
+  background:var(--ivory);
+  border-radius:12px;
+  padding:10px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.qr-frame svg{display:block;width:100%;height:auto}
+
+.qr-card-foot{margin-top:16px;font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--muted-2)}
+.qr-card-foot span{display:block;margin-top:4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#777}
+
+.coffee-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+
+@media (max-width:640px){
+  .top-chrome{justify-content:flex-end}
+  .top-chrome-center{display:none}
+}
+</style>
+<script>document.documentElement.classList.replace('no-js','js');</script>
+</head>
+<body>
+<div class="page-fx" id="page-fx" aria-hidden="true"></div>
+<div id="staggered-menu-root"></div>
+
+<div class="top-chrome">
+  <div class="top-chrome-center" id="pill-nav-root"></div>
+  <div class="top-chrome-right">
+    <a class="btn btn-ghost" href="index.html">← Library</a>
+  </div>
+</div>
+
+<main class="coffee-main">
+  <p class="coffee-kicker">// Supporter Pass · DeadFromInside</p>
+  <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Thank you.</h1>
+  <div class="coffee-tech-wrap" id="coffee-tech" aria-hidden="true">
+    <p class="coffee-title-fallback">THANK YOU<span style="color:#ff630f">.</span></p>
+  </div>
+  <p class="coffee-sub" id="coffee-sub">
+    <strong>Thank you for buying me a coffee.</strong> Every pure-Python tool in the library stays free, deterministic, and VM-free because of supporters like you.
+  </p>
+
+  <section class="qr-card" aria-label="Supporter QR code">
+    <div class="qr-card-head">
+      <span><strong>[dfi]</strong> // Receipt #017</span>
+      <span class="qr-card-dot"><i aria-hidden="true"></i> Brewed</span>
+    </div>
+    <div class="qr-frame">
+      <svg id="dfi-qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" role="img" aria-label="DeadFromInside supporter QR code">
+        <rect width="49" height="49" rx="2.4" fill="#ece7db"/>
+        <path d="M22.06,4.06h0.88v0.88h-0.88zM23.06,4.06h0.88v0.88h-0.88zM24.06,4.06h0.88v0.88h-0.88zM25.06,4.06h0.88v0.88h-0.88zM28.06,4.06h0.88v0.88h-0.88zM30.06,4.06h0.88v0.88h-0.88zM35.06,4.06h0.88v0.88h-0.88zM12.06,5.06h0.88v0.88h-0.88zM13.06,5.06h0.88v0.88h-0.88zM15.06,5.06h0.88v0.88h-0.88zM16.06,5.06h0.88v0.88h-0.88zM17.06,5.06h0.88v0.88h-0.88zM18.06,5.06h0.88v0.88h-0.88zM19.06,5.06h0.88v0.88h-0.88zM20.06,5.06h0.88v0.88h-0.88zM21.06,5.06h0.88v0.88h-0.88zM22.06,5.06h0.88v0.88h-0.88zM23.06,5.06h0.88v0.88h-0.88zM25.06,5.06h0.88v0.88h-0.88zM32.06,5.06h0.88v0.88h-0.88zM34.06,5.06h0.88v0.88h-0.88zM35.06,5.06h0.88v0.88h-0.88zM13.06,6.06h0.88v0.88h-0.88zM16.06,6.06h0.88v0.88h-0.88zM17.06,6.06h0.88v0.88h-0.88zM19.06,6.06h0.88v0.88h-0.88zM20.06,6.06h0.88v0.88h-0.88zM23.06,6.06h0.88v0.88h-0.88zM28.06,6.06h0.88v0.88h-0.88zM29.06,6.06h0.88v0.88h-0.88zM31.06,6.06h0.88v0.88h-0.88zM32.06,6.06h0.88v0.88h-0.88zM33.06,6.06h0.88v0.88h-0.88zM34.06,6.06h0.88v0.88h-0.88zM14.06,7.06h0.88v0.88h-0.88zM15.06,7.06h0.88v0.88h-0.88zM16.06,7.06h0.88v0.88h-0.88zM19.06,7.06h0.88v0.88h-0.88zM20.06,7.06h0.88v0.88h-0.88zM21.06,7.06h0.88v0.88h-0.88zM23.06,7.06h0.88v0.88h-0.88zM24.06,7.06h0.88v0.88h-0.88zM30.06,7.06h0.88v0.88h-0.88zM31.06,7.06h0.88v0.88h-0.88zM32.06,7.06h0.88v0.88h-0.88zM33.06,7.06h0.88v0.88h-0.88zM35.06,7.06h0.88v0.88h-0.88zM13.06,8.06h0.88v0.88h-0.88zM14.06,8.06h0.88v0.88h-0.88zM15.06,8.06h0.88v0.88h-0.88zM17.06,8.06h0.88v0.88h-0.88zM18.06,8.06h0.88v0.88h-0.88zM26.06,8.06h0.88v0.88h-0.88zM28.06,8.06h0.88v0.88h-0.88zM29.06,8.06h0.88v0.88h-0.88zM30.06,8.06h0.88v0.88h-0.88zM31.06,8.06h0.88v0.88h-0.88zM32.06,8.06h0.88v0.88h-0.88zM36.06,8.06h0.88v0.88h-0.88zM12.06,9.06h0.88v0.88h-0.88zM13.06,9.06h0.88v0.88h-0.88zM15.06,9.06h0.88v0.88h-0.88zM16.06,9.06h0.88v0.88h-0.88zM18.06,9.06h0.88v0.88h-0.88zM19.06,9.06h0.88v0.88h-0.88zM20.06,9.06h0.88v0.88h-0.88zM21.06,9.06h0.88v0.88h-0.88zM23.06,9.06h0.88v0.88h-0.88zM24.06,9.06h0.88v0.88h-0.88zM27.06,9.06h0.88v0.88h-0.88zM29.06,9.06h0.88v0.88h-0.88zM32.06,9.06h0.88v0.88h-0.88zM33.06,9.06h0.88v0.88h-0.88zM35.06,9.06h0.88v0.88h-0.88zM12.06,10.06h0.88v0.88h-0.88zM14.06,10.06h0.88v0.88h-0.88zM16.06,10.06h0.88v0.88h-0.88zM18.06,10.06h0.88v0.88h-0.88zM20.06,10.06h0.88v0.88h-0.88zM22.06,10.06h0.88v0.88h-0.88zM24.06,10.06h0.88v0.88h-0.88zM26.06,10.06h0.88v0.88h-0.88zM28.06,10.06h0.88v0.88h-0.88zM30.06,10.06h0.88v0.88h-0.88zM32.06,10.06h0.88v0.88h-0.88zM34.06,10.06h0.88v0.88h-0.88zM36.06,10.06h0.88v0.88h-0.88zM12.06,11.06h0.88v0.88h-0.88zM13.06,11.06h0.88v0.88h-0.88zM14.06,11.06h0.88v0.88h-0.88zM15.06,11.06h0.88v0.88h-0.88zM16.06,11.06h0.88v0.88h-0.88zM18.06,11.06h0.88v0.88h-0.88zM19.06,11.06h0.88v0.88h-0.88zM20.06,11.06h0.88v0.88h-0.88zM24.06,11.06h0.88v0.88h-0.88zM25.06,11.06h0.88v0.88h-0.88zM26.06,11.06h0.88v0.88h-0.88zM28.06,11.06h0.88v0.88h-0.88zM29.06,11.06h0.88v0.88h-0.88zM30.06,11.06h0.88v0.88h-0.88zM32.06,11.06h0.88v0.88h-0.88zM33.06,11.06h0.88v0.88h-0.88zM34.06,11.06h0.88v0.88h-0.88zM36.06,11.06h0.88v0.88h-0.88zM8.06,12.06h0.88v0.88h-0.88zM9.06,12.06h0.88v0.88h-0.88zM10.06,12.06h0.88v0.88h-0.88zM11.06,12.06h0.88v0.88h-0.88zM16.06,12.06h0.88v0.88h-0.88zM17.06,12.06h0.88v0.88h-0.88zM23.06,12.06h0.88v0.88h-0.88zM24.06,12.06h0.88v0.88h-0.88zM27.06,12.06h0.88v0.88h-0.88zM33.06,12.06h0.88v0.88h-0.88zM38.06,12.06h0.88v0.88h-0.88zM39.06,12.06h0.88v0.88h-0.88zM43.06,12.06h0.88v0.88h-0.88zM5.06,13.06h0.88v0.88h-0.88zM6.06,13.06h0.88v0.88h-0.88zM7.06,13.06h0.88v0.88h-0.88zM9.06,13.06h0.88v0.88h-0.88zM14.06,13.06h0.88v0.88h-0.88zM15.06,13.06h0.88v0.88h-0.88zM16.06,13.06h0.88v0.88h-0.88zM17.06,13.06h0.88v0.88h-0.88zM18.06,13.06h0.88v0.88h-0.88zM20.06,13.06h0.88v0.88h-0.88zM24.06,13.06h0.88v0.88h-0.88zM27.06,13.06h0.88v0.88h-0.88zM28.06,13.06h0.88v0.88h-0.88zM29.06,13.06h0.88v0.88h-0.88zM30.06,13.06h0.88v0.88h-0.88zM31.06,13.06h0.88v0.88h-0.88zM32.06,13.06h0.88v0.88h-0.88zM33.06,13.06h0.88v0.88h-0.88zM37.06,13.06h0.88v0.88h-0.88zM38.06,13.06h0.88v0.88h-0.88zM39.06,13.06h0.88v0.88h-0.88zM40.06,13.06h0.88v0.88h-0.88zM41.06,13.06h0.88v0.88h-0.88zM43.06,13.06h0.88v0.88h-0.88zM4.06,14.06h0.88v0.88h-0.88zM8.06,14.06h0.88v0.88h-0.88zM9.06,14.06h0.88v0.88h-0.88zM10.06,14.06h0.88v0.88h-0.88zM11.06,14.06h0.88v0.88h-0.88zM12.06,14.06h0.88v0.88h-0.88zM13.06,14.06h0.88v0.88h-0.88zM14.06,14.06h0.88v0.88h-0.88zM16.06,14.06h0.88v0.88h-0.88zM17.06,14.06h0.88v0.88h-0.88zM20.06,14.06h0.88v0.88h-0.88zM23.06,14.06h0.88v0.88h-0.88zM24.06,14.06h0.88v0.88h-0.88zM25.06,14.06h0.88v0.88h-0.88zM28.06,14.06h0.88v0.88h-0.88zM31.06,14.06h0.88v0.88h-0.88zM34.06,14.06h0.88v0.88h-0.88zM36.06,14.06h0.88v0.88h-0.88zM37.06,14.06h0.88v0.88h-0.88zM38.06,14.06h0.88v0.88h-0.88zM43.06,14.06h0.88v0.88h-0.88zM44.06,14.06h0.88v0.88h-0.88zM4.06,15.06h0.88v0.88h-0.88zM5.06,15.06h0.88v0.88h-0.88zM7.06,15.06h0.88v0.88h-0.88zM12.06,15.06h0.88v0.88h-0.88zM14.06,15.06h0.88v0.88h-0.88zM15.06,15.06h0.88v0.88h-0.88zM16.06,15.06h0.88v0.88h-0.88zM17.06,15.06h0.88v0.88h-0.88zM21.06,15.06h0.88v0.88h-0.88zM22.06,15.06h0.88v0.88h-0.88zM24.06,15.06h0.88v0.88h-0.88zM26.06,15.06h0.88v0.88h-0.88zM27.06,15.06h0.88v0.88h-0.88zM28.06,15.06h0.88v0.88h-0.88zM30.06,15.06h0.88v0.88h-0.88zM31.06,15.06h0.88v0.88h-0.88zM32.06,15.06h0.88v0.88h-0.88zM33.06,15.06h0.88v0.88h-0.88zM34.06,15.06h0.88v0.88h-0.88zM35.06,15.06h0.88v0.88h-0.88zM36.06,15.06h0.88v0.88h-0.88zM38.06,15.06h0.88v0.88h-0.88zM39.06,15.06h0.88v0.88h-0.88zM41.06,15.06h0.88v0.88h-0.88zM44.06,15.06h0.88v0.88h-0.88zM4.06,16.06h0.88v0.88h-0.88zM5.06,16.06h0.88v0.88h-0.88zM8.06,16.06h0.88v0.88h-0.88zM10.06,16.06h0.88v0.88h-0.88zM11.06,16.06h0.88v0.88h-0.88zM12.06,16.06h0.88v0.88h-0.88zM15.06,16.06h0.88v0.88h-0.88zM16.06,16.06h0.88v0.88h-0.88zM17.06,16.06h0.88v0.88h-0.88zM25.06,16.06h0.88v0.88h-0.88zM26.06,16.06h0.88v0.88h-0.88zM27.06,16.06h0.88v0.88h-0.88zM28.06,16.06h0.88v0.88h-0.88zM31.06,16.06h0.88v0.88h-0.88zM32.06,16.06h0.88v0.88h-0.88zM33.06,16.06h0.88v0.88h-0.88zM36.06,16.06h0.88v0.88h-0.88zM4.06,17.06h0.88v0.88h-0.88zM6.06,17.06h0.88v0.88h-0.88zM7.06,17.06h0.88v0.88h-0.88zM12.06,17.06h0.88v0.88h-0.88zM14.06,17.06h0.88v0.88h-0.88zM15.06,17.06h0.88v0.88h-0.88zM16.06,17.06h0.88v0.88h-0.88zM18.06,17.06h0.88v0.88h-0.88zM19.06,17.06h0.88v0.88h-0.88zM20.06,17.06h0.88v0.88h-0.88zM23.06,17.06h0.88v0.88h-0.88zM24.06,17.06h0.88v0.88h-0.88zM27.06,17.06h0.88v0.88h-0.88zM29.06,17.06h0.88v0.88h-0.88zM30.06,17.06h0.88v0.88h-0.88zM35.06,17.06h0.88v0.88h-0.88zM37.06,17.06h0.88v0.88h-0.88zM40.06,17.06h0.88v0.88h-0.88zM42.06,17.06h0.88v0.88h-0.88zM43.06,17.06h0.88v0.88h-0.88zM44.06,17.06h0.88v0.88h-0.88zM6.06,18.06h0.88v0.88h-0.88zM7.06,18.06h0.88v0.88h-0.88zM10.06,18.06h0.88v0.88h-0.88zM11.06,18.06h0.88v0.88h-0.88zM13.06,18.06h0.88v0.88h-0.88zM15.06,18.06h0.88v0.88h-0.88zM16.06,18.06h0.88v0.88h-0.88zM17.06,18.06h0.88v0.88h-0.88zM20.06,18.06h0.88v0.88h-0.88zM26.06,18.06h0.88v0.88h-0.88zM27.06,18.06h0.88v0.88h-0.88zM28.06,18.06h0.88v0.88h-0.88zM29.06,18.06h0.88v0.88h-0.88zM30.06,18.06h0.88v0.88h-0.88zM31.06,18.06h0.88v0.88h-0.88zM34.06,18.06h0.88v0.88h-0.88zM35.06,18.06h0.88v0.88h-0.88zM37.06,18.06h0.88v0.88h-0.88zM38.06,18.06h0.88v0.88h-0.88zM44.06,18.06h0.88v0.88h-0.88zM6.06,19.06h0.88v0.88h-0.88zM7.06,19.06h0.88v0.88h-0.88zM8.06,19.06h0.88v0.88h-0.88zM11.06,19.06h0.88v0.88h-0.88zM14.06,19.06h0.88v0.88h-0.88zM15.06,19.06h0.88v0.88h-0.88zM16.06,19.06h0.88v0.88h-0.88zM17.06,19.06h0.88v0.88h-0.88zM22.06,19.06h0.88v0.88h-0.88zM23.06,19.06h0.88v0.88h-0.88zM24.06,19.06h0.88v0.88h-0.88zM26.06,19.06h0.88v0.88h-0.88zM29.06,19.06h0.88v0.88h-0.88zM31.06,19.06h0.88v0.88h-0.88zM32.06,19.06h0.88v0.88h-0.88zM33.06,19.06h0.88v0.88h-0.88zM34.06,19.06h0.88v0.88h-0.88zM35.06,19.06h0.88v0.88h-0.88zM36.06,19.06h0.88v0.88h-0.88zM41.06,19.06h0.88v0.88h-0.88zM5.06,20.06h0.88v0.88h-0.88zM9.06,20.06h0.88v0.88h-0.88zM10.06,20.06h0.88v0.88h-0.88zM12.06,20.06h0.88v0.88h-0.88zM15.06,20.06h0.88v0.88h-0.88zM16.06,20.06h0.88v0.88h-0.88zM19.06,20.06h0.88v0.88h-0.88zM32.06,20.06h0.88v0.88h-0.88zM33.06,20.06h0.88v0.88h-0.88zM39.06,20.06h0.88v0.88h-0.88zM43.06,20.06h0.88v0.88h-0.88zM44.06,20.06h0.88v0.88h-0.88zM4.06,21.06h0.88v0.88h-0.88zM7.06,21.06h0.88v0.88h-0.88zM12.06,21.06h0.88v0.88h-0.88zM13.06,21.06h0.88v0.88h-0.88zM15.06,21.06h0.88v0.88h-0.88zM17.06,21.06h0.88v0.88h-0.88zM18.06,21.06h0.88v0.88h-0.88zM29.06,21.06h0.88v0.88h-0.88zM30.06,21.06h0.88v0.88h-0.88zM32.06,21.06h0.88v0.88h-0.88zM33.06,21.06h0.88v0.88h-0.88zM34.06,21.06h0.88v0.88h-0.88zM36.06,21.06h0.88v0.88h-0.88zM37.06,21.06h0.88v0.88h-0.88zM38.06,21.06h0.88v0.88h-0.88zM39.06,21.06h0.88v0.88h-0.88zM40.06,21.06h0.88v0.88h-0.88zM42.06,21.06h0.88v0.88h-0.88zM43.06,21.06h0.88v0.88h-0.88zM44.06,21.06h0.88v0.88h-0.88zM4.06,22.06h0.88v0.88h-0.88zM5.06,22.06h0.88v0.88h-0.88zM6.06,22.06h0.88v0.88h-0.88zM8.06,22.06h0.88v0.88h-0.88zM9.06,22.06h0.88v0.88h-0.88zM10.06,22.06h0.88v0.88h-0.88zM13.06,22.06h0.88v0.88h-0.88zM14.06,22.06h0.88v0.88h-0.88zM15.06,22.06h0.88v0.88h-0.88zM16.06,22.06h0.88v0.88h-0.88zM18.06,22.06h0.88v0.88h-0.88zM19.06,22.06h0.88v0.88h-0.88zM29.06,22.06h0.88v0.88h-0.88zM31.06,22.06h0.88v0.88h-0.88zM34.06,22.06h0.88v0.88h-0.88zM36.06,22.06h0.88v0.88h-0.88zM39.06,22.06h0.88v0.88h-0.88zM42.06,22.06h0.88v0.88h-0.88zM44.06,22.06h0.88v0.88h-0.88zM8.06,23.06h0.88v0.88h-0.88zM11.06,23.06h0.88v0.88h-0.88zM12.06,23.06h0.88v0.88h-0.88zM14.06,23.06h0.88v0.88h-0.88zM16.06,23.06h0.88v0.88h-0.88zM17.06,23.06h0.88v0.88h-0.88zM18.06,23.06h0.88v0.88h-0.88zM32.06,23.06h0.88v0.88h-0.88zM35.06,23.06h0.88v0.88h-0.88zM36.06,23.06h0.88v0.88h-0.88zM37.06,23.06h0.88v0.88h-0.88zM39.06,23.06h0.88v0.88h-0.88zM44.06,23.06h0.88v0.88h-0.88zM4.06,24.06h0.88v0.88h-0.88zM5.06,24.06h0.88v0.88h-0.88zM7.06,24.06h0.88v0.88h-0.88zM10.06,24.06h0.88v0.88h-0.88zM11.06,24.06h0.88v0.88h-0.88zM12.06,24.06h0.88v0.88h-0.88zM14.06,24.06h0.88v0.88h-0.88zM15.06,24.06h0.88v0.88h-0.88zM35.06,24.06h0.88v0.88h-0.88zM36.06,24.06h0.88v0.88h-0.88zM37.06,24.06h0.88v0.88h-0.88zM40.06,24.06h0.88v0.88h-0.88zM43.06,24.06h0.88v0.88h-0.88zM5.06,25.06h0.88v0.88h-0.88zM7.06,25.06h0.88v0.88h-0.88zM9.06,25.06h0.88v0.88h-0.88zM11.06,25.06h0.88v0.88h-0.88zM14.06,25.06h0.88v0.88h-0.88zM15.06,25.06h0.88v0.88h-0.88zM18.06,25.06h0.88v0.88h-0.88zM31.06,25.06h0.88v0.88h-0.88zM32.06,25.06h0.88v0.88h-0.88zM34.06,25.06h0.88v0.88h-0.88zM38.06,25.06h0.88v0.88h-0.88zM39.06,25.06h0.88v0.88h-0.88zM44.06,25.06h0.88v0.88h-0.88zM5.06,26.06h0.88v0.88h-0.88zM6.06,26.06h0.88v0.88h-0.88zM9.06,26.06h0.88v0.88h-0.88zM10.06,26.06h0.88v0.88h-0.88zM13.06,26.06h0.88v0.88h-0.88zM14.06,26.06h0.88v0.88h-0.88zM16.06,26.06h0.88v0.88h-0.88zM18.06,26.06h0.88v0.88h-0.88zM31.06,26.06h0.88v0.88h-0.88zM32.06,26.06h0.88v0.88h-0.88zM34.06,26.06h0.88v0.88h-0.88zM36.06,26.06h0.88v0.88h-0.88zM38.06,26.06h0.88v0.88h-0.88zM39.06,26.06h0.88v0.88h-0.88zM40.06,26.06h0.88v0.88h-0.88zM42.06,26.06h0.88v0.88h-0.88zM44.06,26.06h0.88v0.88h-0.88zM5.06,27.06h0.88v0.88h-0.88zM6.06,27.06h0.88v0.88h-0.88zM8.06,27.06h0.88v0.88h-0.88zM11.06,27.06h0.88v0.88h-0.88zM14.06,27.06h0.88v0.88h-0.88zM16.06,27.06h0.88v0.88h-0.88zM17.06,27.06h0.88v0.88h-0.88zM18.06,27.06h0.88v0.88h-0.88zM19.06,27.06h0.88v0.88h-0.88zM31.06,27.06h0.88v0.88h-0.88zM33.06,27.06h0.88v0.88h-0.88zM34.06,27.06h0.88v0.88h-0.88zM35.06,27.06h0.88v0.88h-0.88zM36.06,27.06h0.88v0.88h-0.88zM40.06,27.06h0.88v0.88h-0.88zM41.06,27.06h0.88v0.88h-0.88zM42.06,27.06h0.88v0.88h-0.88zM4.06,28.06h0.88v0.88h-0.88zM5.06,28.06h0.88v0.88h-0.88zM6.06,28.06h0.88v0.88h-0.88zM7.06,28.06h0.88v0.88h-0.88zM8.06,28.06h0.88v0.88h-0.88zM9.06,28.06h0.88v0.88h-0.88zM10.06,28.06h0.88v0.88h-0.88zM11.06,28.06h0.88v0.88h-0.88zM12.06,28.06h0.88v0.88h-0.88zM14.06,28.06h0.88v0.88h-0.88zM16.06,28.06h0.88v0.88h-0.88zM17.06,28.06h0.88v0.88h-0.88zM32.06,28.06h0.88v0.88h-0.88zM33.06,28.06h0.88v0.88h-0.88zM36.06,28.06h0.88v0.88h-0.88zM39.06,28.06h0.88v0.88h-0.88zM40.06,28.06h0.88v0.88h-0.88zM41.06,28.06h0.88v0.88h-0.88zM42.06,28.06h0.88v0.88h-0.88zM44.06,28.06h0.88v0.88h-0.88zM5.06,29.06h0.88v0.88h-0.88zM7.06,29.06h0.88v0.88h-0.88zM8.06,29.06h0.88v0.88h-0.88zM9.06,29.06h0.88v0.88h-0.88zM11.06,29.06h0.88v0.88h-0.88zM12.06,29.06h0.88v0.88h-0.88zM13.06,29.06h0.88v0.88h-0.88zM14.06,29.06h0.88v0.88h-0.88zM16.06,29.06h0.88v0.88h-0.88zM17.06,29.06h0.88v0.88h-0.88zM18.06,29.06h0.88v0.88h-0.88zM20.06,29.06h0.88v0.88h-0.88zM23.06,29.06h0.88v0.88h-0.88zM24.06,29.06h0.88v0.88h-0.88zM25.06,29.06h0.88v0.88h-0.88zM27.06,29.06h0.88v0.88h-0.88zM29.06,29.06h0.88v0.88h-0.88zM31.06,29.06h0.88v0.88h-0.88zM32.06,29.06h0.88v0.88h-0.88zM36.06,29.06h0.88v0.88h-0.88zM37.06,29.06h0.88v0.88h-0.88zM38.06,29.06h0.88v0.88h-0.88zM39.06,29.06h0.88v0.88h-0.88zM40.06,29.06h0.88v0.88h-0.88zM42.06,29.06h0.88v0.88h-0.88zM4.06,30.06h0.88v0.88h-0.88zM6.06,30.06h0.88v0.88h-0.88zM7.06,30.06h0.88v0.88h-0.88zM8.06,30.06h0.88v0.88h-0.88zM10.06,30.06h0.88v0.88h-0.88zM13.06,30.06h0.88v0.88h-0.88zM14.06,30.06h0.88v0.88h-0.88zM15.06,30.06h0.88v0.88h-0.88zM16.06,30.06h0.88v0.88h-0.88zM17.06,30.06h0.88v0.88h-0.88zM20.06,30.06h0.88v0.88h-0.88zM21.06,30.06h0.88v0.88h-0.88zM22.06,30.06h0.88v0.88h-0.88zM23.06,30.06h0.88v0.88h-0.88zM25.06,30.06h0.88v0.88h-0.88zM29.06,30.06h0.88v0.88h-0.88zM31.06,30.06h0.88v0.88h-0.88zM32.06,30.06h0.88v0.88h-0.88zM34.06,30.06h0.88v0.88h-0.88zM36.06,30.06h0.88v0.88h-0.88zM39.06,30.06h0.88v0.88h-0.88zM4.06,31.06h0.88v0.88h-0.88zM7.06,31.06h0.88v0.88h-0.88zM8.06,31.06h0.88v0.88h-0.88zM12.06,31.06h0.88v0.88h-0.88zM13.06,31.06h0.88v0.88h-0.88zM14.06,31.06h0.88v0.88h-0.88zM16.06,31.06h0.88v0.88h-0.88zM17.06,31.06h0.88v0.88h-0.88zM19.06,31.06h0.88v0.88h-0.88zM23.06,31.06h0.88v0.88h-0.88zM25.06,31.06h0.88v0.88h-0.88zM27.06,31.06h0.88v0.88h-0.88zM28.06,31.06h0.88v0.88h-0.88zM29.06,31.06h0.88v0.88h-0.88zM30.06,31.06h0.88v0.88h-0.88zM33.06,31.06h0.88v0.88h-0.88zM34.06,31.06h0.88v0.88h-0.88zM35.06,31.06h0.88v0.88h-0.88zM36.06,31.06h0.88v0.88h-0.88zM37.06,31.06h0.88v0.88h-0.88zM41.06,31.06h0.88v0.88h-0.88zM43.06,31.06h0.88v0.88h-0.88zM4.06,32.06h0.88v0.88h-0.88zM5.06,32.06h0.88v0.88h-0.88zM6.06,32.06h0.88v0.88h-0.88zM10.06,32.06h0.88v0.88h-0.88zM13.06,32.06h0.88v0.88h-0.88zM14.06,32.06h0.88v0.88h-0.88zM21.06,32.06h0.88v0.88h-0.88zM22.06,32.06h0.88v0.88h-0.88zM27.06,32.06h0.88v0.88h-0.88zM29.06,32.06h0.88v0.88h-0.88zM31.06,32.06h0.88v0.88h-0.88zM33.06,32.06h0.88v0.88h-0.88zM37.06,32.06h0.88v0.88h-0.88zM38.06,32.06h0.88v0.88h-0.88zM43.06,32.06h0.88v0.88h-0.88zM44.06,32.06h0.88v0.88h-0.88zM4.06,33.06h0.88v0.88h-0.88zM5.06,33.06h0.88v0.88h-0.88zM7.06,33.06h0.88v0.88h-0.88zM13.06,33.06h0.88v0.88h-0.88zM14.06,33.06h0.88v0.88h-0.88zM18.06,33.06h0.88v0.88h-0.88zM19.06,33.06h0.88v0.88h-0.88zM20.06,33.06h0.88v0.88h-0.88zM21.06,33.06h0.88v0.88h-0.88zM25.06,33.06h0.88v0.88h-0.88zM26.06,33.06h0.88v0.88h-0.88zM28.06,33.06h0.88v0.88h-0.88zM29.06,33.06h0.88v0.88h-0.88zM30.06,33.06h0.88v0.88h-0.88zM32.06,33.06h0.88v0.88h-0.88zM34.06,33.06h0.88v0.88h-0.88zM35.06,33.06h0.88v0.88h-0.88zM36.06,33.06h0.88v0.88h-0.88zM39.06,33.06h0.88v0.88h-0.88zM40.06,33.06h0.88v0.88h-0.88zM42.06,33.06h0.88v0.88h-0.88zM43.06,33.06h0.88v0.88h-0.88zM44.06,33.06h0.88v0.88h-0.88zM10.06,34.06h0.88v0.88h-0.88zM13.06,34.06h0.88v0.88h-0.88zM14.06,34.06h0.88v0.88h-0.88zM15.06,34.06h0.88v0.88h-0.88zM16.06,34.06h0.88v0.88h-0.88zM20.06,34.06h0.88v0.88h-0.88zM22.06,34.06h0.88v0.88h-0.88zM27.06,34.06h0.88v0.88h-0.88zM32.06,34.06h0.88v0.88h-0.88zM34.06,34.06h0.88v0.88h-0.88zM36.06,34.06h0.88v0.88h-0.88zM37.06,34.06h0.88v0.88h-0.88zM39.06,34.06h0.88v0.88h-0.88zM40.06,34.06h0.88v0.88h-0.88zM41.06,34.06h0.88v0.88h-0.88zM43.06,34.06h0.88v0.88h-0.88zM44.06,34.06h0.88v0.88h-0.88zM6.06,35.06h0.88v0.88h-0.88zM8.06,35.06h0.88v0.88h-0.88zM11.06,35.06h0.88v0.88h-0.88zM12.06,35.06h0.88v0.88h-0.88zM18.06,35.06h0.88v0.88h-0.88zM19.06,35.06h0.88v0.88h-0.88zM20.06,35.06h0.88v0.88h-0.88zM21.06,35.06h0.88v0.88h-0.88zM23.06,35.06h0.88v0.88h-0.88zM25.06,35.06h0.88v0.88h-0.88zM27.06,35.06h0.88v0.88h-0.88zM29.06,35.06h0.88v0.88h-0.88zM30.06,35.06h0.88v0.88h-0.88zM33.06,35.06h0.88v0.88h-0.88zM34.06,35.06h0.88v0.88h-0.88zM37.06,35.06h0.88v0.88h-0.88zM39.06,35.06h0.88v0.88h-0.88zM41.06,35.06h0.88v0.88h-0.88zM43.06,35.06h0.88v0.88h-0.88zM44.06,35.06h0.88v0.88h-0.88zM4.06,36.06h0.88v0.88h-0.88zM5.06,36.06h0.88v0.88h-0.88zM6.06,36.06h0.88v0.88h-0.88zM7.06,36.06h0.88v0.88h-0.88zM8.06,36.06h0.88v0.88h-0.88zM9.06,36.06h0.88v0.88h-0.88zM10.06,36.06h0.88v0.88h-0.88zM13.06,36.06h0.88v0.88h-0.88zM15.06,36.06h0.88v0.88h-0.88zM16.06,36.06h0.88v0.88h-0.88zM17.06,36.06h0.88v0.88h-0.88zM19.06,36.06h0.88v0.88h-0.88zM20.06,36.06h0.88v0.88h-0.88zM23.06,36.06h0.88v0.88h-0.88zM24.06,36.06h0.88v0.88h-0.88zM26.06,36.06h0.88v0.88h-0.88zM29.06,36.06h0.88v0.88h-0.88zM30.06,36.06h0.88v0.88h-0.88zM31.06,36.06h0.88v0.88h-0.88zM35.06,36.06h0.88v0.88h-0.88zM36.06,36.06h0.88v0.88h-0.88zM37.06,36.06h0.88v0.88h-0.88zM38.06,36.06h0.88v0.88h-0.88zM39.06,36.06h0.88v0.88h-0.88zM40.06,36.06h0.88v0.88h-0.88zM41.06,36.06h0.88v0.88h-0.88zM44.06,36.06h0.88v0.88h-0.88zM12.06,37.06h0.88v0.88h-0.88zM13.06,37.06h0.88v0.88h-0.88zM18.06,37.06h0.88v0.88h-0.88zM22.06,37.06h0.88v0.88h-0.88zM23.06,37.06h0.88v0.88h-0.88zM26.06,37.06h0.88v0.88h-0.88zM30.06,37.06h0.88v0.88h-0.88zM31.06,37.06h0.88v0.88h-0.88zM32.06,37.06h0.88v0.88h-0.88zM36.06,37.06h0.88v0.88h-0.88zM40.06,37.06h0.88v0.88h-0.88zM43.06,37.06h0.88v0.88h-0.88zM44.06,37.06h0.88v0.88h-0.88zM12.06,38.06h0.88v0.88h-0.88zM17.06,38.06h0.88v0.88h-0.88zM22.06,38.06h0.88v0.88h-0.88zM25.06,38.06h0.88v0.88h-0.88zM27.06,38.06h0.88v0.88h-0.88zM28.06,38.06h0.88v0.88h-0.88zM29.06,38.06h0.88v0.88h-0.88zM31.06,38.06h0.88v0.88h-0.88zM32.06,38.06h0.88v0.88h-0.88zM33.06,38.06h0.88v0.88h-0.88zM35.06,38.06h0.88v0.88h-0.88zM36.06,38.06h0.88v0.88h-0.88zM38.06,38.06h0.88v0.88h-0.88zM40.06,38.06h0.88v0.88h-0.88zM41.06,38.06h0.88v0.88h-0.88zM44.06,38.06h0.88v0.88h-0.88zM12.06,39.06h0.88v0.88h-0.88zM13.06,39.06h0.88v0.88h-0.88zM17.06,39.06h0.88v0.88h-0.88zM26.06,39.06h0.88v0.88h-0.88zM27.06,39.06h0.88v0.88h-0.88zM28.06,39.06h0.88v0.88h-0.88zM30.06,39.06h0.88v0.88h-0.88zM31.06,39.06h0.88v0.88h-0.88zM32.06,39.06h0.88v0.88h-0.88zM33.06,39.06h0.88v0.88h-0.88zM34.06,39.06h0.88v0.88h-0.88zM35.06,39.06h0.88v0.88h-0.88zM36.06,39.06h0.88v0.88h-0.88zM40.06,39.06h0.88v0.88h-0.88zM41.06,39.06h0.88v0.88h-0.88zM12.06,40.06h0.88v0.88h-0.88zM14.06,40.06h0.88v0.88h-0.88zM15.06,40.06h0.88v0.88h-0.88zM16.06,40.06h0.88v0.88h-0.88zM17.06,40.06h0.88v0.88h-0.88zM21.06,40.06h0.88v0.88h-0.88zM23.06,40.06h0.88v0.88h-0.88zM25.06,40.06h0.88v0.88h-0.88zM26.06,40.06h0.88v0.88h-0.88zM29.06,40.06h0.88v0.88h-0.88zM31.06,40.06h0.88v0.88h-0.88zM32.06,40.06h0.88v0.88h-0.88zM34.06,40.06h0.88v0.88h-0.88zM35.06,40.06h0.88v0.88h-0.88zM36.06,40.06h0.88v0.88h-0.88zM37.06,40.06h0.88v0.88h-0.88zM38.06,40.06h0.88v0.88h-0.88zM39.06,40.06h0.88v0.88h-0.88zM40.06,40.06h0.88v0.88h-0.88zM41.06,40.06h0.88v0.88h-0.88zM43.06,40.06h0.88v0.88h-0.88zM44.06,40.06h0.88v0.88h-0.88zM13.06,41.06h0.88v0.88h-0.88zM16.06,41.06h0.88v0.88h-0.88zM17.06,41.06h0.88v0.88h-0.88zM19.06,41.06h0.88v0.88h-0.88zM20.06,41.06h0.88v0.88h-0.88zM22.06,41.06h0.88v0.88h-0.88zM23.06,41.06h0.88v0.88h-0.88zM24.06,41.06h0.88v0.88h-0.88zM29.06,41.06h0.88v0.88h-0.88zM30.06,41.06h0.88v0.88h-0.88zM31.06,41.06h0.88v0.88h-0.88zM32.06,41.06h0.88v0.88h-0.88zM35.06,41.06h0.88v0.88h-0.88zM36.06,41.06h0.88v0.88h-0.88zM39.06,41.06h0.88v0.88h-0.88zM41.06,41.06h0.88v0.88h-0.88zM42.06,41.06h0.88v0.88h-0.88zM44.06,41.06h0.88v0.88h-0.88zM13.06,42.06h0.88v0.88h-0.88zM15.06,42.06h0.88v0.88h-0.88zM16.06,42.06h0.88v0.88h-0.88zM17.06,42.06h0.88v0.88h-0.88zM18.06,42.06h0.88v0.88h-0.88zM21.06,42.06h0.88v0.88h-0.88zM22.06,42.06h0.88v0.88h-0.88zM23.06,42.06h0.88v0.88h-0.88zM24.06,42.06h0.88v0.88h-0.88zM25.06,42.06h0.88v0.88h-0.88zM28.06,42.06h0.88v0.88h-0.88zM29.06,42.06h0.88v0.88h-0.88zM31.06,42.06h0.88v0.88h-0.88zM34.06,42.06h0.88v0.88h-0.88zM35.06,42.06h0.88v0.88h-0.88zM37.06,42.06h0.88v0.88h-0.88zM41.06,42.06h0.88v0.88h-0.88zM43.06,42.06h0.88v0.88h-0.88zM44.06,42.06h0.88v0.88h-0.88zM13.06,43.06h0.88v0.88h-0.88zM15.06,43.06h0.88v0.88h-0.88zM20.06,43.06h0.88v0.88h-0.88zM24.06,43.06h0.88v0.88h-0.88zM25.06,43.06h0.88v0.88h-0.88zM26.06,43.06h0.88v0.88h-0.88zM27.06,43.06h0.88v0.88h-0.88zM31.06,43.06h0.88v0.88h-0.88zM32.06,43.06h0.88v0.88h-0.88zM33.06,43.06h0.88v0.88h-0.88zM34.06,43.06h0.88v0.88h-0.88zM36.06,43.06h0.88v0.88h-0.88zM37.06,43.06h0.88v0.88h-0.88zM38.06,43.06h0.88v0.88h-0.88zM39.06,43.06h0.88v0.88h-0.88zM43.06,43.06h0.88v0.88h-0.88zM44.06,43.06h0.88v0.88h-0.88zM13.06,44.06h0.88v0.88h-0.88zM15.06,44.06h0.88v0.88h-0.88zM21.06,44.06h0.88v0.88h-0.88zM22.06,44.06h0.88v0.88h-0.88zM23.06,44.06h0.88v0.88h-0.88zM24.06,44.06h0.88v0.88h-0.88zM26.06,44.06h0.88v0.88h-0.88zM29.06,44.06h0.88v0.88h-0.88zM30.06,44.06h0.88v0.88h-0.88zM33.06,44.06h0.88v0.88h-0.88zM34.06,44.06h0.88v0.88h-0.88zM36.06,44.06h0.88v0.88h-0.88zM37.06,44.06h0.88v0.88h-0.88zM38.06,44.06h0.88v0.88h-0.88zM39.06,44.06h0.88v0.88h-0.88zM40.06,44.06h0.88v0.88h-0.88zM42.06,44.06h0.88v0.88h-0.88zM43.06,44.06h0.88v0.88h-0.88z" fill="#050505"/>
+        <rect x="4" y="4" width="7" height="7" rx="1.1" fill="#050505"/><rect x="5" y="5" width="5" height="5" rx="0.65" fill="#ece7db"/><rect x="6" y="6" width="3" height="3" rx="0.45" fill="#050505"/><rect x="7.05" y="7.05" width="0.9" height="0.9" rx="0.2" fill="#ff630f"/>
+        <rect x="38" y="4" width="7" height="7" rx="1.1" fill="#050505"/><rect x="39" y="5" width="5" height="5" rx="0.65" fill="#ece7db"/><rect x="40" y="6" width="3" height="3" rx="0.45" fill="#050505"/><rect x="41.05" y="7.05" width="0.9" height="0.9" rx="0.2" fill="#ff630f"/>
+        <rect x="4" y="38" width="7" height="7" rx="1.1" fill="#050505"/><rect x="5" y="39" width="5" height="5" rx="0.65" fill="#ece7db"/><rect x="6" y="40" width="3" height="3" rx="0.45" fill="#050505"/><rect x="7.05" y="41.05" width="0.9" height="0.9" rx="0.2" fill="#ff630f"/>
+        <g>
+          <rect x="19.65" y="19.65" width="9.70" height="9.70" rx="1.6" fill="#ece7db"/>
+          <rect x="20.10" y="20.10" width="8.80" height="8.80" rx="1.25" fill="#050505" stroke="#ff630f" stroke-width="0.38"/>
+          <text x="24.50" y="25.05" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-weight="700" font-size="2.75" letter-spacing="-0.08" fill="#ffffff"><tspan fill="#ff630f">[</tspan>dfi<tspan fill="#ff630f">]</tspan></text>
+          <text x="24.50" y="27.05" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-weight="600" font-size="1.15" letter-spacing="0.12" fill="#9a9a9a">OSS</text>
+        </g>
+      </svg>
+    </div>
+    <p class="qr-card-foot">
+      Scan with your phone camera to claim your supporter reward.
+      <span>DeadFromInside · ECC Level H · Verified</span>
+    </p>
+  </section>
+
+  <div class="coffee-actions">
+    <a class="btn" href="index.html">← Back to the library</a>
+    <button class="btn btn-ghost" type="button" id="download-qr-btn">Download QR SVG</button>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="FaultyTerminal.js"></script>
+<script src="TechText.js"></script>
+<script src="StaggeredMenu.js"></script>
+<script src="PillNav.js"></script>
+<script>
+(function () {
+  try {
+    var saved = JSON.parse(localStorage.getItem('dfi_user_profile') || 'null');
+    if (saved && saved.name) {
+      var sub = document.getElementById('coffee-sub');
+      if (sub) {
+        var strong = sub.querySelector('strong');
+        if (strong) strong.textContent = 'Thank you for buying me a coffee, ' + saved.name + '.';
+      }
+    }
+  } catch (_e) {}
+
+  var fxHost = document.getElementById('page-fx');
+  if (fxHost && typeof window.createFaultyTerminal === 'function') {
+    window.createFaultyTerminal(fxHost, {
+      tint: '#ff630f', glyphs: 'blocks', scale: 1.6, digitSize: 1.25,
+      timeScale: 0.35, brightness: 0.5, glow: 0.45, persistence: 0.45,
+      mouseStrength: 0.35, mouseGlow: 0.5, curvature: 0.06, vignette: 0.55,
+      scanlineIntensity: 0.18, glitchAmount: 0.7, clickEffect: 'glitch', dpr: 0.5
+    });
+  }
+
+  var ttHost = document.getElementById('coffee-tech');
+  if (ttHost && typeof window.createTechText === 'function') {
+    var inst = window.createTechText(ttHost, {
+      text: 'THANK YOU.',
+      fontFamily: 'MonaSemi, "Arial Narrow", Arial, sans-serif',
+      fontWeight: 500, fontSize: 148, letterSpacing: -0.055, align: 'center',
+      color: '#ffffff', accentColor: '#ff630f', reveal: 'letter',
+      dashLength: 4, dashGap: 2, specks: 15, intro: 'none', clickKick: true, guides: false
+    });
+    if (inst && inst.el) ttHost.classList.add('is-live');
+  }
+
+  var dfiLogoSvg = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#0b0b0b" stroke="#ff630f" stroke-width="1.6"/><rect x="7" y="7" width="10" height="10" rx="2" fill="#ff630f"/></svg>';
+
+  var pillRoot = document.getElementById('pill-nav-root');
+  if (pillRoot && typeof window.createPillNav === 'function') {
+    window.createPillNav(pillRoot, {
+      logoHtml: dfiLogoSvg,
+      logoAlt: 'DeadFromInside Home',
+      logoHref: 'index.html',
+      items: [
+        { label: 'Home', href: 'index.html' },
+        { label: 'Work', href: 'index.html#work' },
+        { label: 'About', href: 'index.html#about' },
+        { label: 'Workshop', href: 'index.html#workshop' },
+        { label: 'Contact', href: 'index.html#contact' },
+        { label: 'Coffee', href: 'coffee.html' }
+      ],
+      activeHref: 'coffee.html',
+      size: 'sm',
+      itemStyle: 'pill',
+      hoverEffect: 'fill',
+      indicator: 'dot',
+      surface: 'glass',
+      highlightColor: '#ff630f',
+      highlightTextColor: '#000000'
+    });
+  }
+
+  var smRoot = document.getElementById('staggered-menu-root');
+  if (smRoot && typeof window.createStaggeredMenu === 'function') {
+    window.createStaggeredMenu(smRoot, {
+      position: 'left',
+      colors: ['#ff630f', '#1c1917'],
+      accentColor: '#ff630f',
+      menuButtonColor: '#ffffff',
+      openMenuButtonColor: '#0b0b0b',
+      changeMenuColorOnOpen: true,
+      displaySocials: true,
+      displayItemNumbering: true,
+      items: [
+        { label: 'Home', ariaLabel: 'Go to home page', link: 'index.html' },
+        { label: 'Work', ariaLabel: 'View all 17 tools', link: 'index.html#work' },
+        { label: 'About', ariaLabel: 'Why this exists', link: 'index.html#about' },
+        { label: 'Workshop', ariaLabel: 'Roadmap and next releases', link: 'index.html#workshop' },
+        { label: 'Contact', ariaLabel: 'Get in touch', link: 'index.html#contact' },
+        { label: 'Coffee', ariaLabel: 'Supporter page', link: 'coffee.html' }
+      ],
+      socialItems: [
+        { label: 'GitHub', link: 'https://github.com/DeadFromInside-skibidi' },
+        { label: 'Instagram', link: 'https://instagram.com/deadfrominside.exe' },
+        { label: 'Telegram', link: 'https://t.me/DeadFromInside0' },
+        { label: 'Email', link: 'mailto:hackerno.0000000@gmail.com' }
+      ]
+    });
+  }
+
+  var dlBtn = document.getElementById('download-qr-btn');
+  if (dlBtn) {
+    dlBtn.addEventListener('click', function () {
+      var svgEl = document.getElementById('dfi-qr-svg');
+      if (!svgEl) return;
+      var xml = new XMLSerializer().serializeToString(svgEl);
+      var blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'deadfrominside-coffee-qr.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+  }
+})();
+</script>
+</body>
+</html>
