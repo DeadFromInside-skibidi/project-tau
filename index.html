@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeadFromInside — Open-source tools that build anywhere</title>
+<title>Project Tau — Open-source tools that build anywhere</title>
 <meta name="description" content="A growing library of free, pure-Python tools for packaging, boot images, firmware, icons and dependencies. Build and verify on Windows, macOS or Linux — no VMs, no SDKs, no daemons.">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="DeadFromInside — Open-source tools that build anywhere">
+<meta property="og:title" content="Project Tau — Open-source tools that build anywhere">
 <meta property="og:description" content="A growing library of free, deterministic Python tools for the unglamorous parts of shipping software.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23ff630f'/%3E%3C/svg%3E">
@@ -126,8 +126,8 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .auth-google-btn:disabled{opacity:.6;cursor:not-allowed}
 .auth-divider{display:flex;align-items:center;gap:10px;margin:12px 0;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7d7d88}
 .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
-.dfi-toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translate(-50%,16px);opacity:0;padding:12px 18px;border-radius:999px;border:1px solid rgba(255,99,15,.48);background:rgba(14,14,18,.94);color:#f4f4f5;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;box-shadow:0 20px 48px rgba(0,0,0,.78);backdrop-filter:blur(16px);pointer-events:none;transition:opacity .22s var(--ease-out),transform .22s var(--ease-out);max-width:calc(100vw - 32px);text-align:center}
-.dfi-toast.is-on{opacity:1;transform:translate(-50%,0)}
+.tau-toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translate(-50%,16px);opacity:0;padding:12px 18px;border-radius:999px;border:1px solid rgba(255,99,15,.48);background:rgba(14,14,18,.94);color:#f4f4f5;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;box-shadow:0 20px 48px rgba(0,0,0,.78);backdrop-filter:blur(16px);pointer-events:none;transition:opacity .22s var(--ease-out),transform .22s var(--ease-out);max-width:calc(100vw - 32px);text-align:center}
+.tau-toast.is-on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:max(760px,100svh);display:flex;flex-direction:column;padding:0 var(--pad);overflow:hidden;isolation:isolate}
@@ -469,7 +469,7 @@ main{position:relative;z-index:1}
 <div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-heading" hidden>
   <div class="auth-shell">
     <div class="auth-head-note">
-      <span id="auth-modal-heading">[dfi]/oss — optional developer pass</span>
+      <span id="auth-modal-heading">[tau]/oss — optional developer pass</span>
       <span class="auth-head-right">
         <span class="auth-badge" id="auth-fb-badge"><i aria-hidden="true"></i> <span id="auth-fb-badge-txt">Firebase pending config</span></span>
         <button class="auth-close-x" id="auth-close-x" type="button" aria-label="Skip and close sign in">✕</button>
@@ -479,13 +479,13 @@ main{position:relative;z-index:1}
   </div>
 </div>
 
-<div class="dfi-toast" id="dfi-toast" role="status" aria-live="polite"></div>
+<div class="tau-toast" id="tau-toast" role="status" aria-live="polite"></div>
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-top">
-      <p class="kicker"><strong>DeadFromInside</strong> — open-source toolsmith<br>Pure Python / deterministic / free forever</p>
+      <p class="kicker"><strong>Project Tau</strong> — open-source toolsmith<br>Pure Python / deterministic / free forever</p>
       <p class="status"><span class="status-dot" aria-hidden="true"></span> <span id="status-tools">17</span> tools live on GitHub</p>
     </div>
 
@@ -514,7 +514,7 @@ main{position:relative;z-index:1}
       </div>
 
       <div class="terminal" aria-label="Example terminal session">
-        <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>dfi@oss: ~/quickstart</span></div>
+        <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>tau@oss: ~/quickstart</span></div>
         <pre><code><span class="p">$</span> pip install git+https://github.com/DeadFromInside-skibidi/pedep
 <span class="out">→ installed pedep 0.2.0</span>
 <span class="p">$</span> pedep verify app.exe
@@ -689,7 +689,7 @@ main{position:relative;z-index:1}
           <span class="line"><span class="orange">a virtual machine.</span></span>
         </h2>
         <div class="about-copy">
-          <p>I'm DeadFromInside. I build tools for the edges of software that usually get ignored: the installer, the boot sector, the icon set, the dependency graph. The work that has to be exactly right before anything can ship.</p>
+          <p>Project Tau is my library. I build tools for the edges of software that usually get ignored: the installer, the boot sector, the icon set, the dependency graph. The work that has to be exactly right before anything can ship.</p>
           <p><strong>Everything here is pure Python.</strong> No Docker daemon, no vendor SDK, no root, no 20 GB toolchain. Each tool parses the real format, writes it back, then opens its own output and checks every byte. When a format needs something it cannot provide, it refuses instead of corrupting your file.</p>
           <p>These are the tools I wanted to exist. They are free because the next developer should not lose a weekend to the same problem.</p>
         </div>
@@ -804,7 +804,7 @@ main{position:relative;z-index:1}
       </div>
 
       <div class="footer-bottom">
-        <div class="footer-legal">© <span id="year">2026</span> DeadFromInside. All tools MIT licensed.<br>No cookies. No analytics. No accounts.</div>
+        <div class="footer-legal">© <span id="year">2026</span> Project Tau. All tools MIT licensed.<br>No cookies. No analytics. No accounts.</div>
         <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
       <div class="footer-mark" id="footer-mark" aria-hidden="true">
@@ -1103,7 +1103,7 @@ const PROJECTS = [
   const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  window.DFI_PROJECTS = PROJECTS;
+  window.TAU_PROJECTS = PROJECTS;
   /* year, totals */
   $('#year').textContent = String(new Date().getFullYear());
   $('#stat-tools').textContent = String(PROJECTS.length);
@@ -1239,8 +1239,8 @@ const PROJECTS = [
   const openCase = (p, opener) => {
     const d = document.getElementById('case-' + p.slug);
     if (!d) return;
-    if (window.DFI_MENU && typeof window.DFI_MENU.isOpen === 'function' && window.DFI_MENU.isOpen()) {
-      window.DFI_MENU.close();
+    if (window.TAU_MENU && typeof window.TAU_MENU.isOpen === 'function' && window.TAU_MENU.isOpen()) {
+      window.TAU_MENU.close();
     }
     openers.set(d, opener);
     d.showModal();
@@ -1385,10 +1385,10 @@ const PROJECTS = [
     x.font = '22px ' + mono;
     x.fillText('OPEN-SOURCE TOOLSMITH', 100, 176);
     x.fillStyle = '#ffffff';
+    x.font = '600 132px ' + display;
+    x.fillText('PROJECT', 96, 470);
     x.font = '600 168px ' + display;
-    x.fillText('DEAD', 96, 500);
-    x.fillText('FROM', 96, 660);
-    x.fillText('INSIDE', 96, 820);
+    x.fillText('TAU', 96, 660);
     x.fillStyle = '#ff630f';
     x.fillRect(760, 640, 56, 56);
     x.fillStyle = '#8a8a8a';

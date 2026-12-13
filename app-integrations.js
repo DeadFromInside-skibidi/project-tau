@@ -1,11 +1,11 @@
-/* DeadFromInside — Integration layer wiring StaggeredMenu, PillNav, Stepper (Email + Google Auth),
+/* Project Tau — Integration layer wiring StaggeredMenu, PillNav, Stepper (Email + Google Auth),
    and PulseHeart (Firestore-backed auth-gated Star on GitHub with immediate UI + serialized backend sync). */
 (function (global) {
   'use strict';
 
-  var PROFILE_STORAGE_KEY = 'dfi_user_profile';
-  var SKIP_SESSION_KEY = 'dfi_auth_skipped';
-  var PAINT_SESSION_KEY = 'dfi_stars_paint_v1';
+  var PROFILE_STORAGE_KEY = 'tau_user_profile';
+  var SKIP_SESSION_KEY = 'tau_auth_skipped';
+  var PAINT_SESSION_KEY = 'tau_stars_paint_v1';
 
   var GOOGLE_ICON_SVG =
     '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">' +
@@ -41,9 +41,9 @@
   function init() {
     var gsapReady = typeof global.gsap !== 'undefined';
 
-    try { localStorage.removeItem('dfi_stars_v1'); } catch (_e) {}
+    try { localStorage.removeItem('tau_stars_v1'); } catch (_e) {}
 
-    var toastEl = document.getElementById('dfi-toast');
+    var toastEl = document.getElementById('tau-toast');
     var toastTimer = 0;
     function showToast(msg) {
       if (!toastEl) return;
@@ -64,7 +64,7 @@
     var desiredStar = {};      // slug -> boolean target during rapid clicking
     var starSyncRunning = {};  // slug -> boolean
     var starRegistry = {};     // slug -> PulseHeart[]
-    var allSlugs = ['deadfrominside-org'];
+    var allSlugs = ['project-tau'];
 
     /* Fast initial paint from last server-confirmed sessionStorage snapshot (immediately reconciled by Firestore) */
     var storedProf = loadUserProfile();
@@ -91,7 +91,7 @@
 
     function saveStarPaint() {
       try {
-        var curUser = global.DFI_FIREBASE && global.DFI_FIREBASE.getCurrentUser();
+        var curUser = global.TAU_FIREBASE && global.TAU_FIREBASE.getCurrentUser();
         sessionStorage.setItem(PAINT_SESSION_KEY, JSON.stringify({
           uid: curUser ? curUser.uid : null,
           counts: starCounts,
@@ -102,7 +102,7 @@
     }
 
     function isEffectivelySignedIn() {
-      return !!(global.DFI_FIREBASE && global.DFI_FIREBASE.isSignedIn());
+      return !!(global.TAU_FIREBASE && global.TAU_FIREBASE.isSignedIn());
     }
 
     function syncStarUI(slug) {
@@ -127,7 +127,7 @@
       try {
         while (desiredStar[slug] !== undefined && desiredStar[slug] !== !!serverStarred[slug]) {
           var target = !!desiredStar[slug];
-          var res = await global.DFI_FIREBASE.setStarState(slug, target, !!knownStarDocs[slug]);
+          var res = await global.TAU_FIREBASE.setStarState(slug, target, !!knownStarDocs[slug]);
           if (res && res.ok) {
             serverStarred[slug] = res.liked;
             knownStarDocs[slug] = true;
@@ -191,7 +191,7 @@
         beat: 3,
         rollDuration: 350,
         onBeforeToggle: function () {
-          if (!global.DFI_FIREBASE || !global.DFI_FIREBASE.isSignedIn()) {
+          if (!global.TAU_FIREBASE || !global.TAU_FIREBASE.isSignedIn()) {
             showToast('Sign in required — continue with Google or email to star.');
             openAuthOverlay();
             return false;
@@ -218,11 +218,11 @@
     }
 
     var heroStarHost = document.getElementById('hero-star-host');
-    registerStar('deadfrominside-org', heroStarHost, {
+    registerStar('project-tau', heroStarHost, {
       size: 20,
       corner: 32,
       displayLabel: 'Star on GitHub',
-      label: 'Star DeadFromInside on GitHub',
+      label: 'Star Project Tau on GitHub',
       pillColor: '#1b1a1f'
     });
 
@@ -257,7 +257,7 @@
     /* ---------- 2. PillNav at the top ---------- */
     var pillNav = null;
     var pillRoot = document.getElementById('pill-nav-root');
-    var dfiLogoSvg =
+    var tauLogoSvg =
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">' +
       '<rect x="2" y="2" width="20" height="20" rx="5" fill="#0b0b0b" stroke="#ff630f" stroke-width="1.6"/>' +
       '<rect x="7" y="7" width="10" height="10" rx="2" fill="#ff630f"/>' +
@@ -265,8 +265,8 @@
 
     if (pillRoot && typeof global.createPillNav === 'function') {
       pillNav = global.createPillNav(pillRoot, {
-        logoHtml: dfiLogoSvg,
-        logoAlt: 'DeadFromInside — back to top',
+        logoHtml: tauLogoSvg,
+        logoAlt: 'Project Tau — back to top',
         logoHref: '#top',
         items: [
           { label: 'Home', href: '#top' },
@@ -326,7 +326,7 @@
     var fbBadge = document.getElementById('auth-fb-badge');
     var fbBadgeTxt = document.getElementById('auth-fb-badge-txt');
 
-    var fbConfigured = !!(global.DFI_FIREBASE && global.DFI_FIREBASE.isConfigured());
+    var fbConfigured = !!(global.TAU_FIREBASE && global.TAU_FIREBASE.isConfigured());
     if (fbBadge && fbBadgeTxt) {
       if (fbConfigured) {
         fbBadge.classList.add('is-live');
@@ -338,7 +338,7 @@
 
     function syncAuthTrigger() {
       var prof = loadUserProfile();
-      var realSignedIn = !!(global.DFI_FIREBASE && global.DFI_FIREBASE.isSignedIn());
+      var realSignedIn = !!(global.TAU_FIREBASE && global.TAU_FIREBASE.isSignedIn());
       if (!authTriggerBtn || !authTriggerLabel) return;
       if ((realSignedIn || !authSettled) && prof && (prof.name || prof.email)) {
         authTriggerBtn.classList.add('is-signed');
@@ -380,7 +380,7 @@
         stepperInstance = null;
       }
 
-      var realUser = global.DFI_FIREBASE && global.DFI_FIREBASE.getCurrentUser();
+      var realUser = global.TAU_FIREBASE && global.TAU_FIREBASE.getCurrentUser();
       var existingUser = realUser ? (loadUserProfile() || {
         uid: realUser.uid,
         name: realUser.displayName || '',
@@ -411,8 +411,8 @@
           closeAuthOverlay(false);
         });
         card.querySelector('#auth-signout-btn').addEventListener('click', async function () {
-          if (global.DFI_FIREBASE) {
-            try { await global.DFI_FIREBASE.signOut(); } catch (_e) {}
+          if (global.TAU_FIREBASE) {
+            try { await global.TAU_FIREBASE.signOut(); } catch (_e) {}
           }
           userStarred = {};
           serverStarred = {};
@@ -429,7 +429,7 @@
       /* Step 1: Welcome + Continue with Google + Mode tabs */
       var step1El = document.createElement('div');
       step1El.innerHTML =
-        '<h3 class="auth-step-title">Welcome to DeadFromInside.</h3>' +
+        '<h3 class="auth-step-title">Welcome to Project Tau.</h3>' +
         '<p class="auth-step-desc">Sign in to star tools and sync your developer pass with Firebase — or skip straight to the library.</p>' +
         '<button type="button" class="auth-google-btn" id="auth-google-s1">' +
           GOOGLE_ICON_SVG + '<span>Continue with Google</span>' +
@@ -506,21 +506,21 @@
         '<h3>You\'re in.</h3>' +
         '<p id="auth-done-msg">Your profile has been saved to Firebase.</p>' +
         '<div class="auth-done-actions">' +
-          '<button type="button" class="btn btn-sm" id="auth-finish-enter">Enter DeadFromInside →</button>' +
+          '<button type="button" class="btn btn-sm" id="auth-finish-enter">Enter Project Tau →</button>' +
         '</div>';
       completedEl.querySelector('#auth-finish-enter').addEventListener('click', function () {
         closeAuthOverlay(false);
       });
 
       function handleGoogleClick(btn, errEl) {
-        if (!global.DFI_FIREBASE || btn.disabled) return;
+        if (!global.TAU_FIREBASE || btn.disabled) return;
         if (errEl) errEl.hidden = true;
         var span = btn.querySelector('span');
         var origText = span ? span.textContent : 'Continue with Google';
         btn.disabled = true;
         if (span) span.textContent = 'Connecting to Google...';
 
-        global.DFI_FIREBASE.signInWithGoogle({
+        global.TAU_FIREBASE.signInWithGoogle({
           os: formState.os,
           interests: formState.interests
         }).then(function (res) {
@@ -664,14 +664,14 @@
           if (cur === 4 && next === 5) {
             var s4Err = step4El.querySelector('#auth-s4-err');
             s4Err.hidden = true;
-            if (!global.DFI_FIREBASE) {
+            if (!global.TAU_FIREBASE) {
               s4Err.textContent = 'Firebase module unavailable.';
               s4Err.hidden = false;
               return false;
             }
 
             stepperInstance.setNextText('Saving...');
-            return global.DFI_FIREBASE.submitAuthStepper(formState).then(function (res) {
+            return global.TAU_FIREBASE.submitAuthStepper(formState).then(function (res) {
               stepperInstance.setNextText('Complete');
               if (res && res.ok) {
                 saveUserProfile(Object.assign({ storedInFirebase: true }, res.user));
@@ -721,7 +721,7 @@
     }
 
     function hydrateUserStars() {
-      if (!global.DFI_FIREBASE || !global.DFI_FIREBASE.isSignedIn()) {
+      if (!global.TAU_FIREBASE || !global.TAU_FIREBASE.isSignedIn()) {
         userStarred = {};
         serverStarred = {};
         syncAllStarsUI();
@@ -736,8 +736,8 @@
         saveStarPaint();
         return;
       }
-      global.DFI_FIREBASE.fetchUserStars(targetSlugs).then(function (map) {
-        if (!global.DFI_FIREBASE.isSignedIn()) return;
+      global.TAU_FIREBASE.fetchUserStars(targetSlugs).then(function (map) {
+        if (!global.TAU_FIREBASE.isSignedIn()) return;
         allSlugs.forEach(function (slug) {
           var serverVal = !!(map && map[slug]);
           serverStarred[slug] = serverVal;
@@ -750,8 +750,8 @@
       });
     }
 
-    if (global.DFI_FIREBASE && global.DFI_FIREBASE.isConfigured()) {
-      global.DFI_FIREBASE.subscribeStars(function (counts, existsMap) {
+    if (global.TAU_FIREBASE && global.TAU_FIREBASE.isConfigured()) {
+      global.TAU_FIREBASE.subscribeStars(function (counts, existsMap) {
         var newlyNonZero = [];
         starsLoaded = true;
         knownStarDocs = existsMap || {};
@@ -771,9 +771,9 @@
         syncAllStarsUI();
         saveStarPaint();
 
-        if (newlyNonZero.length && global.DFI_FIREBASE.isSignedIn()) {
-          global.DFI_FIREBASE.fetchUserStars(newlyNonZero).then(function (map) {
-            if (!global.DFI_FIREBASE.isSignedIn()) return;
+        if (newlyNonZero.length && global.TAU_FIREBASE.isSignedIn()) {
+          global.TAU_FIREBASE.fetchUserStars(newlyNonZero).then(function (map) {
+            if (!global.TAU_FIREBASE.isSignedIn()) return;
             newlyNonZero.forEach(function (slug) {
               var v = !!(map && map[slug]);
               serverStarred[slug] = v;
@@ -786,7 +786,7 @@
       });
 
       var initialResolved = false;
-      global.DFI_FIREBASE.onAuthChange(function (fbUser) {
+      global.TAU_FIREBASE.onAuthChange(function (fbUser) {
         authSettled = true;
         if (fbUser) {
           var stored = loadUserProfile();
@@ -827,7 +827,7 @@
     /* ---------- 5. StaggeredMenu on the left side ---------- */
     var smRoot = document.getElementById('staggered-menu-root');
     if (smRoot && typeof global.createStaggeredMenu === 'function') {
-      global.DFI_MENU = global.createStaggeredMenu(smRoot, {
+      global.TAU_MENU = global.createStaggeredMenu(smRoot, {
         position: 'left',
         colors: ['#ff630f', '#1c1917'],
         accentColor: '#ff630f',
@@ -836,7 +836,7 @@
         changeMenuColorOnOpen: true,
         displaySocials: true,
         displayItemNumbering: true,
-        kickerText: '[dfi]/oss — 17 tools · pure python',
+        kickerText: '[tau]/oss — 17 tools · pure python',
         items: [
           { label: 'Home', ariaLabel: 'Go to home section', link: '#top' },
           { label: 'Work', ariaLabel: 'Browse all 17 tools', link: '#work' },

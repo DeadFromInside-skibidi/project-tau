@@ -1,8 +1,8 @@
-/* Firebase configuration for DeadFromInside (project: deadfrominside-oss). */
+/* Firebase configuration for Project Tau (project: deadfrominside-oss). */
 (function (global) {
   'use strict';
 
-  global.DFI_FIREBASE_CONFIG = {
+  global.TAU_FIREBASE_CONFIG = {
     apiKey: 'AIzaSyBDLElUDPl70Q6_z8rp8AAHAwpB3kZfR0o',
     authDomain: 'deadfrominside-oss.firebaseapp.com',
     projectId: 'deadfrominside-oss',

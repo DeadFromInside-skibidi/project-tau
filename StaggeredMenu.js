@@ -12,7 +12,7 @@
     displaySocials: true,
     displayItemNumbering: true,
     className: '',
-    kickerText: '[dfi]/oss — directory',
+    kickerText: '[tau]/oss — directory',
     logoUrl: '',
     showHeaderLogo: false,
     menuButtonColor: '#ffffff',

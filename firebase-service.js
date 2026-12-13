@@ -1,4 +1,4 @@
-/* Firebase Modular SDK bridge for DeadFromInside:
+/* Firebase Modular SDK bridge for Project Tau:
    - Email/Password Auth + Google Sign-In (signInWithPopup)
    - User profile & signup audit persistence in Cloud Firestore
    - Real-time backend star counts (stars/{slug}) and fast atomic writeBatch + transaction sync */
@@ -22,7 +22,7 @@
   }
 
   function loadFirebase() {
-    var cfg = global.DFI_FIREBASE_CONFIG;
+    var cfg = global.TAU_FIREBASE_CONFIG;
     if (!hasValidConfig(cfg)) {
       return Promise.resolve({ configured: false });
     }
@@ -66,7 +66,7 @@
   }
 
   /* Eagerly preload Firebase SDKs on page load */
-  if (hasValidConfig(global.DFI_FIREBASE_CONFIG)) {
+  if (hasValidConfig(global.TAU_FIREBASE_CONFIG)) {
     loadFirebase();
   }
 
@@ -86,7 +86,7 @@
       os: os,
       interests: interests,
       mode: mode,
-      source: 'deadfrominside-web',
+      source: 'project-tau-web',
       updatedAt: ctx.fsMod.serverTimestamp()
     };
 
@@ -370,8 +370,8 @@
     }
   }
 
-  global.DFI_FIREBASE = {
-    isConfigured: function () { return hasValidConfig(global.DFI_FIREBASE_CONFIG); },
+  global.TAU_FIREBASE = {
+    isConfigured: function () { return hasValidConfig(global.TAU_FIREBASE_CONFIG); },
     isSignedIn: function () { return !!(latestCtx && latestCtx.auth && latestCtx.auth.currentUser); },
     getCurrentUser: function () { return latestCtx && latestCtx.auth ? latestCtx.auth.currentUser : null; },
     init: loadFirebase,
